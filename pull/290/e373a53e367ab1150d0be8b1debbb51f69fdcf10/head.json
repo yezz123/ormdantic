@@ -1,0 +1,2144 @@
+{
+  "schema_version": 2,
+  "metadata": {
+    "generated_at": "2026-12-21T23:56:29.986521+00:00",
+    "git_commit": "e373a53e367ab1150d0be8b1debbb51f69fdcf10",
+    "git_dirty": false,
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "processor": "",
+    "cpu_count": 4,
+    "ormdantic_version": "2.0.1",
+    "dependency_versions": {
+      "ormdantic": "2.0.1",
+      "sqlalchemy": "2.0.51",
+      "sqlmodel": "0.0.49",
+      "pydantic": "2.14.4"
+    },
+    "runtime_capabilities": {
+      "sqlite": true,
+      "postgresql": true,
+      "mysql": true,
+      "mariadb": true,
+      "mssql": true,
+      "oracle": true
+    },
+    "native_build_mode": "release",
+    "runner": "benchmark.runner",
+    "runner_version": "cross-db-v2",
+    "backend": "sqlite",
+    "server_version": "SQLite file database",
+    "database_url": "sqlite:///:benchmark:",
+    "docker_image": null,
+    "profile": "ci",
+    "materialized": true,
+    "planner_scale": false,
+    "timing_order": "rotating-per-round",
+    "methodology": [
+      "Setup and seed work are measured separately from operation latency.",
+      "Validation runs after each timed operation and before cleanup.",
+      "Server database cleanup drops only benchmark-owned tables.",
+      "Billion planner-scale artifacts must not be merged into materialized latency charts."
+    ]
+  },
+  "config": {
+    "backend": "sqlite",
+    "profile": "ci",
+    "rows": 10000,
+    "write_rows": 10000,
+    "lookup_count": 500,
+    "iterations": 7,
+    "warmups": 2,
+    "batch_size": 500,
+    "category": "cat-3",
+    "materialized": true,
+    "planner_scale": false,
+    "cases": null,
+    "orms": [
+      "ormdantic",
+      "sqlalchemy",
+      "sqlmodel"
+    ]
+  },
+  "measurements": [
+    {
+      "case": "schema create/drop",
+      "rows": 0,
+      "orm": "ormdantic",
+      "median_ms": 5.753554,
+      "samples_ms": [
+        5.836951,
+        6.32144,
+        5.289383,
+        5.263726,
+        5.46859,
+        5.753554,
+        6.595063
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 13.064461,
+      "mad_ms": 0.46417100000000033,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "schema create/drop",
+      "rows": 0,
+      "orm": "sqlalchemy",
+      "median_ms": 17.747056,
+      "samples_ms": [
+        16.136705,
+        15.241865,
+        16.626032,
+        26.305275,
+        17.820082,
+        17.747056,
+        17.762772
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 3.944971,
+      "mad_ms": 1.121024000000002,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "schema create/drop",
+      "rows": 0,
+      "orm": "sqlmodel",
+      "median_ms": 16.505293,
+      "samples_ms": [
+        15.398129,
+        15.037973,
+        16.505293,
+        16.371995,
+        17.903245,
+        17.318883,
+        17.172818
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 3.973935,
+      "mad_ms": 0.8135899999999978,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "case": "raw batch insert",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 78.382614,
+      "samples_ms": [
+        78.131543,
+        78.382614,
+        78.605783,
+        78.399024,
+        79.638191,
+        76.405144,
+        77.186259
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 18.629403,
+      "mad_ms": 0.25107100000001026,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "raw batch insert",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 127.215058,
+      "samples_ms": [
+        126.003035,
+        124.771354,
+        130.15285,
+        127.744642,
+        147.36847,
+        127.215058,
+        125.987646
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 19.584992,
+      "mad_ms": 1.227412000000001,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "raw batch insert",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 127.195202,
+      "samples_ms": [
+        126.791107,
+        127.809315,
+        128.508834,
+        125.380738,
+        127.415224,
+        127.195202,
+        124.755032
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 21.205253,
+      "mad_ms": 0.6141130000000032,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "orm insert models",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 246.860955,
+      "samples_ms": [
+        262.425614,
+        243.876116,
+        250.568691,
+        261.872217,
+        244.49194,
+        246.860955,
+        245.135804
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 19.373756,
+      "mad_ms": 2.984838999999994,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "orm insert models",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 395.251429,
+      "samples_ms": [
+        395.108487,
+        397.194859,
+        395.058287,
+        395.251429,
+        395.003415,
+        395.860071,
+        397.473024
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 19.478191,
+      "mad_ms": 0.2480139999999551,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "orm insert models",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 619.495202,
+      "samples_ms": [
+        619.495202,
+        623.705947,
+        605.65973,
+        602.279477,
+        630.202531,
+        607.298423,
+        629.453546
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 19.50454,
+      "mad_ms": 10.707329000000072,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "orm update filtered",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 5.193303,
+      "samples_ms": [
+        5.326953,
+        5.069259,
+        5.193303,
+        5.201157,
+        5.16469,
+        5.08524,
+        5.477536
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 97.174204,
+      "mad_ms": 0.10806300000000046,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "orm update filtered",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 5.909737,
+      "samples_ms": [
+        6.02869,
+        5.869542,
+        5.768833,
+        6.11382,
+        6.025755,
+        5.909737,
+        5.82101
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 145.310985,
+      "mad_ms": 0.1160180000000004,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "orm update filtered",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 5.861035,
+      "samples_ms": [
+        5.875172,
+        6.548966,
+        5.858421,
+        6.494684,
+        5.795693,
+        5.861035,
+        5.83667
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 145.75473,
+      "mad_ms": 0.024365000000000414,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "orm upsert mixed",
+      "rows": 500,
+      "orm": "ormdantic",
+      "median_ms": 28.808003,
+      "samples_ms": [
+        29.604955,
+        28.675381,
+        28.808003,
+        28.977732,
+        28.146502,
+        32.116482,
+        28.207324
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 97.565048,
+      "mad_ms": 0.6006789999999995,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "orm upsert mixed",
+      "rows": 500,
+      "orm": "sqlalchemy",
+      "median_ms": 1070.469518,
+      "samples_ms": [
+        1075.956588,
+        1029.755038,
+        1043.241422,
+        1070.469518,
+        1074.119152,
+        1056.279591,
+        1089.921536
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 149.230777,
+      "mad_ms": 14.189927000000125,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "orm upsert mixed",
+      "rows": 500,
+      "orm": "sqlmodel",
+      "median_ms": 1115.48566,
+      "samples_ms": [
+        1127.741142,
+        1124.876691,
+        1059.297962,
+        1079.775269,
+        1061.209927,
+        1115.48566,
+        1130.770227
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.288806,
+      "mad_ms": 15.284566999999925,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "orm delete filtered",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 5.646305,
+      "samples_ms": [
+        5.731177,
+        5.564254,
+        5.696943,
+        5.596394,
+        5.623867,
+        5.732938,
+        5.646305
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 97.006389,
+      "mad_ms": 0.05063800000000018,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 9000,
+        "actual": 9000
+      }
+    },
+    {
+      "case": "orm delete filtered",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 7.121627,
+      "samples_ms": [
+        6.944284,
+        7.121627,
+        6.912335,
+        7.055212,
+        7.160751,
+        7.22958,
+        7.389633
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 145.312039,
+      "mad_ms": 0.10795300000000019,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 9000,
+        "actual": 9000
+      }
+    },
+    {
+      "case": "orm delete filtered",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 7.020678,
+      "samples_ms": [
+        7.175819,
+        6.934756,
+        7.020678,
+        7.105948,
+        6.945085,
+        6.967778,
+        7.217744
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 150.35297,
+      "mad_ms": 0.08526999999999951,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 9000,
+        "actual": 9000
+      }
+    },
+    {
+      "case": "count all rows",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 0.354074,
+      "samples_ms": [
+        0.345098,
+        0.329909,
+        0.354074,
+        0.343495,
+        0.369223,
+        0.356048,
+        0.365917
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 96.707046,
+      "mad_ms": 0.010579000000000005,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "count all rows",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 1.290381,
+      "samples_ms": [
+        1.290381,
+        1.319366,
+        1.208237,
+        1.263842,
+        1.259002,
+        1.32682,
+        1.296894
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.646332,
+      "mad_ms": 0.02898500000000004,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "count all rows",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 1.328182,
+      "samples_ms": [
+        1.442166,
+        1.23148,
+        1.26863,
+        1.328182,
+        1.353811,
+        1.3643,
+        1.296543
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 148.558122,
+      "mad_ms": 0.036118000000000094,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 10000,
+        "actual": 10000
+      }
+    },
+    {
+      "case": "count equality filter",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 0.373551,
+      "samples_ms": [
+        0.411051,
+        0.344777,
+        0.373551,
+        0.379763,
+        0.426009,
+        0.342193,
+        0.337112
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 99.180499,
+      "mad_ms": 0.031358,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "count equality filter",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 1.6093,
+      "samples_ms": [
+        1.527576,
+        1.616042,
+        1.879938,
+        1.6093,
+        1.685995,
+        1.563704,
+        1.498743
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 151.786145,
+      "mad_ms": 0.07669499999999996,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "count equality filter",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 1.504984,
+      "samples_ms": [
+        1.504984,
+        1.496649,
+        1.522547,
+        1.752789,
+        1.62524,
+        1.450101,
+        1.471381
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 151.336243,
+      "mad_ms": 0.03360300000000005,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "count range filter",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 0.394461,
+      "samples_ms": [
+        0.461746,
+        0.390002,
+        0.398398,
+        0.389551,
+        0.418676,
+        0.394461,
+        0.380444
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 97.752352,
+      "mad_ms": 0.0049100000000000255,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 5000,
+        "actual": 5000
+      }
+    },
+    {
+      "case": "count range filter",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 1.551471,
+      "samples_ms": [
+        1.625069,
+        1.53997,
+        1.467324,
+        1.5988,
+        1.551471,
+        1.4341,
+        1.572511
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.37386,
+      "mad_ms": 0.047328999999999954,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 5000,
+        "actual": 5000
+      }
+    },
+    {
+      "case": "count range filter",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 1.541143,
+      "samples_ms": [
+        1.561581,
+        1.499143,
+        1.444662,
+        1.531073,
+        1.579424,
+        2.023141,
+        1.541143
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 148.344017,
+      "mad_ms": 0.03828100000000001,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 5000,
+        "actual": 5000
+      }
+    },
+    {
+      "case": "aggregate filtered rows",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 0.782529,
+      "samples_ms": [
+        0.774985,
+        0.812054,
+        0.757412,
+        0.74606,
+        0.782529,
+        0.793048,
+        0.792327
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 96.910202,
+      "mad_ms": 0.010518999999999945,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "aggregate filtered rows",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 1.852104,
+      "samples_ms": [
+        1.851264,
+        1.855903,
+        1.873205,
+        1.86498,
+        1.852104,
+        1.775321,
+        1.847076
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 144.96473,
+      "mad_ms": 0.0050280000000000324,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "aggregate filtered rows",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 1.903552,
+      "samples_ms": [
+        1.97154,
+        1.777616,
+        1.909413,
+        1.995805,
+        1.76403,
+        1.851795,
+        1.903552
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.605434,
+      "mad_ms": 0.06798800000000016,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "scalar projection read",
+      "rows": 10000,
+      "orm": "ormdantic",
+      "median_ms": 1.396371,
+      "samples_ms": [
+        1.335145,
+        1.669432,
+        1.396371,
+        1.381021,
+        1.486429,
+        1.36946,
+        1.413533
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 97.737348,
+      "mad_ms": 0.02691100000000013,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "scalar projection read",
+      "rows": 10000,
+      "orm": "sqlalchemy",
+      "median_ms": 3.007504,
+      "samples_ms": [
+        2.969613,
+        3.195146,
+        2.966667,
+        3.007504,
+        2.981745,
+        3.107451,
+        3.0477
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 145.268613,
+      "mad_ms": 0.0401959999999999,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "scalar projection read",
+      "rows": 10000,
+      "orm": "sqlmodel",
+      "median_ms": 2.993427,
+      "samples_ms": [
+        2.993427,
+        2.974803,
+        3.02185,
+        3.077425,
+        2.931401,
+        2.964594,
+        3.008246
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.981491,
+      "mad_ms": 0.028423000000000087,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 1000,
+        "actual": 1000
+      }
+    },
+    {
+      "case": "batched primary-key lookup",
+      "rows": 500,
+      "orm": "ormdantic",
+      "median_ms": 112.339283,
+      "samples_ms": [
+        128.422523,
+        131.461207,
+        115.074976,
+        111.513264,
+        112.339283,
+        112.037237,
+        112.220661
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 97.082449,
+      "mad_ms": 0.8260189999999881,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "batched primary-key lookup",
+      "rows": 500,
+      "orm": "sqlalchemy",
+      "median_ms": 287.754254,
+      "samples_ms": [
+        285.985362,
+        323.190425,
+        287.754254,
+        283.886979,
+        310.708528,
+        310.253401,
+        279.714795
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.890446,
+      "mad_ms": 8.039459000000022,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "batched primary-key lookup",
+      "rows": 500,
+      "orm": "sqlmodel",
+      "median_ms": 293.223525,
+      "samples_ms": [
+        299.905765,
+        296.183958,
+        282.67102,
+        286.28774,
+        293.223525,
+        287.951585,
+        315.20257
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.984829,
+      "mad_ms": 6.682239999999979,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "paginated find_many",
+      "rows": 500,
+      "orm": "ormdantic",
+      "median_ms": 2.545496,
+      "samples_ms": [
+        2.639572,
+        2.522913,
+        2.530238,
+        2.545496,
+        2.462581,
+        2.62152,
+        2.591383
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 98.977946,
+      "mad_ms": 0.04588700000000001,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "paginated find_many",
+      "rows": 500,
+      "orm": "sqlalchemy",
+      "median_ms": 4.288897,
+      "samples_ms": [
+        4.401117,
+        4.288897,
+        5.454065,
+        4.145799,
+        4.249815,
+        4.187548,
+        4.317513
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.718213,
+      "mad_ms": 0.1013490000000008,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "paginated find_many",
+      "rows": 500,
+      "orm": "sqlmodel",
+      "median_ms": 4.879456,
+      "samples_ms": [
+        4.830743,
+        4.759852,
+        4.643565,
+        4.965839,
+        4.879456,
+        5.17958,
+        5.197143
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 148.316451,
+      "mad_ms": 0.11960399999999982,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "ordered find_many",
+      "rows": 500,
+      "orm": "ormdantic",
+      "median_ms": 3.539042,
+      "samples_ms": [
+        3.675939,
+        3.492835,
+        3.732916,
+        3.51665,
+        3.619923,
+        3.539042,
+        3.472776
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 98.172528,
+      "mad_ms": 0.06626599999999971,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "ordered find_many",
+      "rows": 500,
+      "orm": "sqlalchemy",
+      "median_ms": 5.011554,
+      "samples_ms": [
+        5.419751,
+        5.17429,
+        4.878013,
+        5.407418,
+        4.934209,
+        5.011554,
+        4.977912
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 148.40393,
+      "mad_ms": 0.13354100000000013,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "ordered find_many",
+      "rows": 500,
+      "orm": "sqlmodel",
+      "median_ms": 5.739491,
+      "samples_ms": [
+        5.715085,
+        5.746403,
+        5.630756,
+        5.962079,
+        5.739491,
+        5.571305,
+        5.806096
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.425526,
+      "mad_ms": 0.06660500000000003,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "hydrate flat rows",
+      "rows": 500,
+      "orm": "ormdantic",
+      "median_ms": 2.581454,
+      "samples_ms": [
+        2.668958,
+        2.550326,
+        2.758075,
+        2.543994,
+        2.501163,
+        2.583999,
+        2.581454
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 98.79884,
+      "mad_ms": 0.03745999999999983,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "hydrate flat rows",
+      "rows": 500,
+      "orm": "sqlalchemy",
+      "median_ms": 4.131213,
+      "samples_ms": [
+        4.39096,
+        4.260856,
+        4.061923,
+        4.278539,
+        4.077732,
+        3.986151,
+        4.131213
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 146.019518,
+      "mad_ms": 0.12964300000000062,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "hydrate flat rows",
+      "rows": 500,
+      "orm": "sqlmodel",
+      "median_ms": 4.848008,
+      "samples_ms": [
+        4.848008,
+        4.791331,
+        4.752528,
+        4.990074,
+        4.810497,
+        5.138021,
+        5.184809
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 149.068247,
+      "mad_ms": 0.09548000000000023,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "serialize simple payloads",
+      "rows": 500,
+      "orm": "ormdantic",
+      "median_ms": 0.652705,
+      "samples_ms": [
+        0.656712,
+        0.652634,
+        0.652705,
+        0.664697,
+        0.686098,
+        0.649248,
+        0.647706
+      ],
+      "comparable": false,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 5.783614,
+      "mad_ms": 0.004006999999999983,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "serialize simple payloads",
+      "rows": 500,
+      "orm": "sqlalchemy",
+      "median_ms": 0.647936,
+      "samples_ms": [
+        0.636715,
+        0.65017,
+        0.647936,
+        0.639219,
+        0.643648,
+        0.649378,
+        0.654439
+      ],
+      "comparable": false,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 5.218203,
+      "mad_ms": 0.0042879999999999585,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "serialize simple payloads",
+      "rows": 500,
+      "orm": "sqlmodel",
+      "median_ms": 1.371744,
+      "samples_ms": [
+        1.386352,
+        1.372747,
+        1.369099,
+        1.371744,
+        1.387103,
+        1.36959,
+        1.359501
+      ],
+      "comparable": false,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 14.61193,
+      "mad_ms": 0.0026450000000000085,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 500,
+        "actual": 500
+      }
+    },
+    {
+      "case": "serialize nested payloads",
+      "rows": 400,
+      "orm": "ormdantic",
+      "median_ms": 0.32499,
+      "samples_ms": [
+        0.316454,
+        0.276639,
+        0.34645,
+        0.32499,
+        0.366097,
+        0.342052,
+        0.288732
+      ],
+      "comparable": false,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 5.996853,
+      "mad_ms": 0.02145999999999998,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "serialize nested payloads",
+      "rows": 400,
+      "orm": "sqlalchemy",
+      "median_ms": 0.348464,
+      "samples_ms": [
+        0.336231,
+        0.384852,
+        0.343454,
+        0.342643,
+        1.042496,
+        0.348464,
+        0.567475
+      ],
+      "comparable": false,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 8.691761,
+      "mad_ms": 0.012232999999999994,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "serialize nested payloads",
+      "rows": 400,
+      "orm": "sqlmodel",
+      "median_ms": 0.407575,
+      "samples_ms": [
+        0.41566,
+        0.407575,
+        0.372759,
+        0.397907,
+        0.435497,
+        0.428154,
+        0.407095
+      ],
+      "comparable": false,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 16.512016,
+      "mad_ms": 0.00966800000000001,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "hydrate relationship results",
+      "rows": 400,
+      "orm": "ormdantic",
+      "median_ms": 7.316199,
+      "samples_ms": [
+        7.424793,
+        7.340184,
+        7.316199,
+        7.254083,
+        7.150358,
+        7.471571,
+        7.275743
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 407.757085,
+      "mad_ms": 0.062116000000000504,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "hydrate relationship results",
+      "rows": 400,
+      "orm": "sqlalchemy",
+      "median_ms": 7.65812,
+      "samples_ms": [
+        7.673019,
+        33.768949,
+        7.308053,
+        7.65812,
+        7.201715,
+        7.27915,
+        39.365571
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 47.811801,
+      "mad_ms": 0.3789700000000007,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "hydrate relationship results",
+      "rows": 400,
+      "orm": "sqlmodel",
+      "median_ms": 8.199647,
+      "samples_ms": [
+        8.380988,
+        7.895385,
+        8.342034,
+        8.199647,
+        7.863857,
+        7.600092,
+        8.203334
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 59.014032,
+      "mad_ms": 0.18134099999999975,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "one-to-many relationship loading",
+      "rows": 400,
+      "orm": "ormdantic",
+      "median_ms": 2.696851,
+      "samples_ms": [
+        2.609807,
+        2.696851,
+        2.698333,
+        2.681361,
+        2.705607,
+        3.057306,
+        2.644301
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 417.075472,
+      "mad_ms": 0.015490000000000226,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "one-to-many relationship loading",
+      "rows": 400,
+      "orm": "sqlalchemy",
+      "median_ms": 4.642862,
+      "samples_ms": [
+        4.877692,
+        4.478814,
+        4.193779,
+        5.161424,
+        4.642862,
+        4.288126,
+        4.823751
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 47.954668,
+      "mad_ms": 0.23482999999999965,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "one-to-many relationship loading",
+      "rows": 400,
+      "orm": "sqlmodel",
+      "median_ms": 4.76495,
+      "samples_ms": [
+        4.764149,
+        4.76495,
+        5.046549,
+        5.056738,
+        5.442051,
+        4.451602,
+        4.731467
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 59.554263,
+      "mad_ms": 0.28159899999999993,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "many-to-one relationship loading",
+      "rows": 400,
+      "orm": "ormdantic",
+      "median_ms": 2.736384,
+      "samples_ms": [
+        2.834528,
+        2.74496,
+        2.705547,
+        2.633431,
+        2.668667,
+        2.736384,
+        2.910761
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 403.303703,
+      "mad_ms": 0.06771700000000003,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 120,
+        "actual": 120
+      }
+    },
+    {
+      "case": "many-to-one relationship loading",
+      "rows": 400,
+      "orm": "sqlalchemy",
+      "median_ms": 4.273297,
+      "samples_ms": [
+        4.510243,
+        4.273258,
+        4.232802,
+        4.159584,
+        4.72788,
+        4.273297,
+        4.310777
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 47.646251,
+      "mad_ms": 0.04049499999999995,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 120,
+        "actual": 120
+      }
+    },
+    {
+      "case": "many-to-one relationship loading",
+      "rows": 400,
+      "orm": "sqlmodel",
+      "median_ms": 4.48229,
+      "samples_ms": [
+        4.488331,
+        4.219597,
+        4.696122,
+        4.514401,
+        4.48229,
+        4.292754,
+        4.421756
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 59.987856,
+      "mad_ms": 0.060533999999999644,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 120,
+        "actual": 120
+      }
+    },
+    {
+      "case": "nested relationship loading",
+      "rows": 400,
+      "orm": "ormdantic",
+      "median_ms": 6.073034,
+      "samples_ms": [
+        6.031085,
+        6.038128,
+        6.185034,
+        6.073034,
+        6.061652,
+        6.351005,
+        6.131984
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 411.702955,
+      "mad_ms": 0.04194899999999979,
+      "order_positions": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "nested relationship loading",
+      "rows": 400,
+      "orm": "sqlalchemy",
+      "median_ms": 9.212604,
+      "samples_ms": [
+        40.477961,
+        9.399334,
+        8.630171,
+        40.609378,
+        9.212604,
+        9.065478,
+        9.210029
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 48.093057,
+      "mad_ms": 0.18672999999999895,
+      "order_positions": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "case": "nested relationship loading",
+      "rows": 400,
+      "orm": "sqlmodel",
+      "median_ms": 10.054363,
+      "samples_ms": [
+        10.248127,
+        9.973722,
+        10.081364,
+        10.054363,
+        9.736997,
+        9.33319,
+        10.158979
+      ],
+      "comparable": true,
+      "backend": "sqlite",
+      "profile": "ci",
+      "setup_ms": 59.597737,
+      "mad_ms": 0.10461600000000004,
+      "order_positions": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "validation": {
+        "expected": 40,
+        "actual": 40
+      }
+    }
+  ]
+}
