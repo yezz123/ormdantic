@@ -1,0 +1,494 @@
+{
+  "backend": "sqlite",
+  "base_commit": "2e9050cb9f73480e4e696bf864bf9376f1f5f145",
+  "geometric_mean_vs_sqlalchemy": 2.1693833655481174,
+  "geometric_mean_vs_sqlmodel": 2.3194493047683538,
+  "head_commit": "fee52094c5cccd13d00714797ecba4566737107c",
+  "profile": "ci",
+  "rows": [
+    {
+      "case": "schema create/drop",
+      "comparable": true,
+      "head_vs_base": 1.0222580984732237,
+      "head_vs_base_ci": [
+        0.9870961933003534,
+        1.0492754189766682
+      ],
+      "ormdantic_ms": 4.93982,
+      "ormdantic_vs_sqlalchemy": 2.596250065791871,
+      "ormdantic_vs_sqlalchemy_ci": [
+        2.4735424287794565,
+        2.682383840210195
+      ],
+      "ormdantic_vs_sqlmodel": 2.785172536651133,
+      "ormdantic_vs_sqlmodel_ci": [
+        2.541408248465218,
+        3.3411126124255075
+      ],
+      "rows": 0,
+      "sqlalchemy_ms": 12.825008,
+      "sqlmodel_ms": 13.758251
+    },
+    {
+      "case": "raw batch insert",
+      "comparable": true,
+      "head_vs_base": 0.9661993019943291,
+      "head_vs_base_ci": [
+        0.945167875467872,
+        0.9986575706431274
+      ],
+      "ormdantic_ms": 61.650502,
+      "ormdantic_vs_sqlalchemy": 1.6096531541624752,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.5455367343223068,
+        1.755253011104366
+      ],
+      "ormdantic_vs_sqlmodel": 1.5625776575185064,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.532416078024428,
+        1.5845627089818923
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 99.235925,
+      "sqlmodel_ms": 96.333697
+    },
+    {
+      "case": "orm insert models",
+      "comparable": true,
+      "head_vs_base": 0.940802688324508,
+      "head_vs_base_ci": [
+        0.9170032971523839,
+        1.0045713120475106
+      ],
+      "ormdantic_ms": 196.664353,
+      "ormdantic_vs_sqlalchemy": 1.554469248425514,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.514218540901915,
+        1.6557063007267068
+      ],
+      "ormdantic_vs_sqlmodel": 2.2723132442817433,
+      "ormdantic_vs_sqlmodel_ci": [
+        2.2095003651694705,
+        2.4241645942790715
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 305.708689,
+      "sqlmodel_ms": 446.883014
+    },
+    {
+      "case": "orm update filtered",
+      "comparable": true,
+      "head_vs_base": 1.006678987647607,
+      "head_vs_base_ci": [
+        0.9877327814311921,
+        1.0142565236301972
+      ],
+      "ormdantic_ms": 5.931887,
+      "ormdantic_vs_sqlalchemy": 1.1689708519396949,
+      "ormdantic_vs_sqlalchemy_ci": [
+        0.9756949457955245,
+        1.23633480273115
+      ],
+      "ormdantic_vs_sqlmodel": 1.1835700848650692,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.034083861128795,
+        1.2665673310558003
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 6.934203,
+      "sqlmodel_ms": 7.020804
+    },
+    {
+      "case": "orm upsert mixed",
+      "comparable": true,
+      "head_vs_base": 1.0151223867620605,
+      "head_vs_base_ci": [
+        1.0039380044726465,
+        1.0980349752440535
+      ],
+      "ormdantic_ms": 23.546746,
+      "ormdantic_vs_sqlalchemy": 30.412338842912735,
+      "ormdantic_vs_sqlalchemy_ci": [
+        30.115212776975838,
+        31.923900002098073
+      ],
+      "ormdantic_vs_sqlmodel": 30.763741835071396,
+      "ormdantic_vs_sqlmodel_ci": [
+        30.16629032087408,
+        33.51600869535155
+      ],
+      "rows": 500,
+      "sqlalchemy_ms": 716.111618,
+      "sqlmodel_ms": 724.386015
+    },
+    {
+      "case": "orm delete filtered",
+      "comparable": true,
+      "head_vs_base": 1.0145538383717234,
+      "head_vs_base_ci": [
+        1.0048198719526273,
+        1.017312424381597
+      ],
+      "ormdantic_ms": 7.820686,
+      "ormdantic_vs_sqlalchemy": 1.2045913875074385,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.163380204818546,
+        1.2856061919477666
+      ],
+      "ormdantic_vs_sqlmodel": 1.2775629912772357,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.1989035010535756,
+        1.3103471252375842
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 9.420731,
+      "sqlmodel_ms": 9.991419
+    },
+    {
+      "case": "count all rows",
+      "comparable": true,
+      "head_vs_base": 0.9465814542385143,
+      "head_vs_base_ci": [
+        0.9143087190127432,
+        0.9713763683941594
+      ],
+      "ormdantic_ms": 0.323427,
+      "ormdantic_vs_sqlalchemy": 3.574058442863459,
+      "ormdantic_vs_sqlalchemy_ci": [
+        3.507359910959449,
+        3.8293173126054847
+      ],
+      "ormdantic_vs_sqlmodel": 3.477542072863428,
+      "ormdantic_vs_sqlmodel_ci": [
+        3.425352095449514,
+        3.5793981710943696
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 1.155947,
+      "sqlmodel_ms": 1.124731
+    },
+    {
+      "case": "count equality filter",
+      "comparable": true,
+      "head_vs_base": 0.9537237810450272,
+      "head_vs_base_ci": [
+        0.9218645848331173,
+        1.010339944506682
+      ],
+      "ormdantic_ms": 0.369866,
+      "ormdantic_vs_sqlalchemy": 3.5797856521010316,
+      "ormdantic_vs_sqlalchemy_ci": [
+        3.4858102215477675,
+        3.742219020567588
+      ],
+      "ormdantic_vs_sqlmodel": 3.7884450044070017,
+      "ormdantic_vs_sqlmodel_ci": [
+        3.520187863545565,
+        3.8758423001572204
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 1.324041,
+      "sqlmodel_ms": 1.401217
+    },
+    {
+      "case": "count range filter",
+      "comparable": true,
+      "head_vs_base": 0.9250779063011673,
+      "head_vs_base_ci": [
+        0.8880296630235069,
+        1.0294678105169244
+      ],
+      "ormdantic_ms": 0.416526,
+      "ormdantic_vs_sqlalchemy": 3.366459716800392,
+      "ormdantic_vs_sqlalchemy_ci": [
+        3.261275169056504,
+        3.750248546762298
+      ],
+      "ormdantic_vs_sqlmodel": 3.4404190854832595,
+      "ormdantic_vs_sqlmodel_ci": [
+        3.286460799727237,
+        3.7478501236420643
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 1.402218,
+      "sqlmodel_ms": 1.433024
+    },
+    {
+      "case": "aggregate filtered rows",
+      "comparable": true,
+      "head_vs_base": 1.0267542781137178,
+      "head_vs_base_ci": [
+        0.9886560343595004,
+        1.0512291359860055
+      ],
+      "ormdantic_ms": 0.715736,
+      "ormdantic_vs_sqlalchemy": 2.3519300412442576,
+      "ormdantic_vs_sqlalchemy_ci": [
+        2.326928869781769,
+        2.374381337750103
+      ],
+      "ormdantic_vs_sqlmodel": 2.3782917164988207,
+      "ormdantic_vs_sqlmodel_ci": [
+        2.3616836496762104,
+        2.481185011722691
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 1.683361,
+      "sqlmodel_ms": 1.702229
+    },
+    {
+      "case": "scalar projection read",
+      "comparable": true,
+      "head_vs_base": 0.996161773136293,
+      "head_vs_base_ci": [
+        0.8890126171491707,
+        1.032628951802164
+      ],
+      "ormdantic_ms": 1.236769,
+      "ormdantic_vs_sqlalchemy": 2.132551834659504,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.8783052179604243,
+        2.241287085124905
+      ],
+      "ormdantic_vs_sqlmodel": 2.152456926071077,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.9176389177119495,
+        2.214866157578887
+      ],
+      "rows": 10000,
+      "sqlalchemy_ms": 2.637474,
+      "sqlmodel_ms": 2.662092
+    },
+    {
+      "case": "batched primary-key lookup",
+      "comparable": true,
+      "head_vs_base": 1.3860916153588314,
+      "head_vs_base_ci": [
+        1.1374803762128023,
+        1.41544814377832
+      ],
+      "ormdantic_ms": 64.527019,
+      "ormdantic_vs_sqlalchemy": 2.970777001181474,
+      "ormdantic_vs_sqlalchemy_ci": [
+        2.412390142036182,
+        3.275948638950195
+      ],
+      "ormdantic_vs_sqlmodel": 3.1600271972892475,
+      "ormdantic_vs_sqlmodel_ci": [
+        2.422812007477389,
+        3.261499516635323
+      ],
+      "rows": 500,
+      "sqlalchemy_ms": 191.695384,
+      "sqlmodel_ms": 203.907135
+    },
+    {
+      "case": "paginated find_many",
+      "comparable": true,
+      "head_vs_base": 1.016180738756225,
+      "head_vs_base_ci": [
+        0.9603295198455915,
+        1.0397297883001204
+      ],
+      "ormdantic_ms": 2.19477,
+      "ormdantic_vs_sqlalchemy": 1.5905206468103719,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.502457812617936,
+        1.6602540413169316
+      ],
+      "ormdantic_vs_sqlmodel": 1.8159132847633237,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.7059061256617891,
+        1.9339256573314505
+      ],
+      "rows": 500,
+      "sqlalchemy_ms": 3.490827,
+      "sqlmodel_ms": 3.985512
+    },
+    {
+      "case": "ordered find_many",
+      "comparable": true,
+      "head_vs_base": 1.0195703170683048,
+      "head_vs_base_ci": [
+        0.9610419614751495,
+        1.0310207369243867
+      ],
+      "ormdantic_ms": 2.90726,
+      "ormdantic_vs_sqlalchemy": 1.4787263609033936,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.3922369470079692,
+        1.5104559713783663
+      ],
+      "ormdantic_vs_sqlmodel": 1.6541791927794558,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.5529234023070262,
+        1.7273136646818072
+      ],
+      "rows": 500,
+      "sqlalchemy_ms": 4.299042,
+      "sqlmodel_ms": 4.809129
+    },
+    {
+      "case": "hydrate flat rows",
+      "comparable": true,
+      "head_vs_base": 1.0166436676740607,
+      "head_vs_base_ci": [
+        0.9544669647318321,
+        1.1044323386264288
+      ],
+      "ormdantic_ms": 2.192125,
+      "ormdantic_vs_sqlalchemy": 1.702462222729087,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.5721371203315133,
+        1.7351022416495978
+      ],
+      "ormdantic_vs_sqlmodel": 1.915343331242516,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.7821859032608536,
+        1.995334596946664
+      ],
+      "rows": 500,
+      "sqlalchemy_ms": 3.73201,
+      "sqlmodel_ms": 4.198672
+    },
+    {
+      "case": "serialize simple payloads",
+      "comparable": false,
+      "head_vs_base": 1.0139780868779449,
+      "head_vs_base_ci": [
+        0.9884012027785555,
+        1.0513729380362642
+      ],
+      "ormdantic_ms": 0.495776,
+      "ormdantic_vs_sqlalchemy": 1.004685583812044,
+      "ormdantic_vs_sqlalchemy_ci": [
+        0.983928639392962,
+        1.0609878249208906
+      ],
+      "ormdantic_vs_sqlmodel": 2.1838431065642547,
+      "ormdantic_vs_sqlmodel_ci": [
+        2.1243525301749173,
+        2.267451327170269
+      ],
+      "rows": 500,
+      "sqlalchemy_ms": 0.498099,
+      "sqlmodel_ms": 1.082697
+    },
+    {
+      "case": "serialize nested payloads",
+      "comparable": false,
+      "head_vs_base": 0.9407056122757206,
+      "head_vs_base_ci": [
+        0.8207385909883336,
+        1.075747190813205
+      ],
+      "ormdantic_ms": 0.264848,
+      "ormdantic_vs_sqlalchemy": 1.1241089228538634,
+      "ormdantic_vs_sqlalchemy_ci": [
+        0.989617770578563,
+        1.234918528289519
+      ],
+      "ormdantic_vs_sqlmodel": 1.2051440826436297,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.0691218399866786,
+        1.3862910901093908
+      ],
+      "rows": 400,
+      "sqlalchemy_ms": 0.297718,
+      "sqlmodel_ms": 0.31918
+    },
+    {
+      "case": "hydrate relationship results",
+      "comparable": true,
+      "head_vs_base": 1.0042130602858335,
+      "head_vs_base_ci": [
+        0.977549985427949,
+        1.038082541514926
+      ],
+      "ormdantic_ms": 5.968583,
+      "ormdantic_vs_sqlalchemy": 0.9657711051350044,
+      "ormdantic_vs_sqlalchemy_ci": [
+        0.9325888689289296,
+        1.0171606346791382
+      ],
+      "ormdantic_vs_sqlmodel": 1.0293020973319797,
+      "ormdantic_vs_sqlmodel_ci": [
+        0.9956108577718571,
+        1.0563421730056388
+      ],
+      "rows": 400,
+      "sqlalchemy_ms": 5.764285,
+      "sqlmodel_ms": 6.143475
+    },
+    {
+      "case": "one-to-many relationship loading",
+      "comparable": true,
+      "head_vs_base": 0.995714370354766,
+      "head_vs_base_ci": [
+        0.9638828845194192,
+        1.0927062899763282
+      ],
+      "ormdantic_ms": 2.278545,
+      "ormdantic_vs_sqlalchemy": 1.586861352310356,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.486858478441489,
+        1.7090309583739247
+      ],
+      "ormdantic_vs_sqlmodel": 1.7273154578908911,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.5757525923975584,
+        1.7975345794492643
+      ],
+      "rows": 400,
+      "sqlalchemy_ms": 3.615735,
+      "sqlmodel_ms": 3.935766
+    },
+    {
+      "case": "many-to-one relationship loading",
+      "comparable": true,
+      "head_vs_base": 1.0105375744452818,
+      "head_vs_base_ci": [
+        0.9873639235766231,
+        1.1221551148814226
+      ],
+      "ormdantic_ms": 2.29531,
+      "ormdantic_vs_sqlalchemy": 1.4721314332268844,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.3989644188833015,
+        1.5028820172934225
+      ],
+      "ormdantic_vs_sqlmodel": 1.5852015631875431,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.50768442556447,
+        1.7368491118300626
+      ],
+      "rows": 400,
+      "sqlalchemy_ms": 3.378998,
+      "sqlmodel_ms": 3.638529
+    },
+    {
+      "case": "nested relationship loading",
+      "comparable": true,
+      "head_vs_base": 0.9986606593077132,
+      "head_vs_base_ci": [
+        0.9541390249807452,
+        1.0626325103566359
+      ],
+      "ormdantic_ms": 4.896439,
+      "ormdantic_vs_sqlalchemy": 1.5232986666432482,
+      "ormdantic_vs_sqlalchemy_ci": [
+        1.4339467195485711,
+        8.609564262033766
+      ],
+      "ormdantic_vs_sqlmodel": 1.6009471372971256,
+      "ormdantic_vs_sqlmodel_ci": [
+        1.524816011558384,
+        1.6495930228856466
+      ],
+      "rows": 400,
+      "sqlalchemy_ms": 7.458739,
+      "sqlmodel_ms": 7.83894
+    }
+  ],
+  "schema_version": 2
+}
